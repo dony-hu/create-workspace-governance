@@ -1,0 +1,15 @@
+{
+  "projectName": "<%= projectName %>",
+  "preset": "<%= preset %>",
+  "roles": [
+<% roles.forEach(function(r, i) { %>    {
+      "role": "<%= r.role %>",
+<% if (r.nickname) { %>      "nickname": "<%= r.nickname %>",
+<% } else { %>      "nickname": null,
+<% } %>      "whiteboardFile": "<%= r.whiteboardFile %>",
+      "loadingTier": "<%= r.loadingTier %>",
+      "responsibility": "<%= r.responsibility %>",
+      "boundaries": "<%= r.boundaries %>"
+    }<% if (i < roles.length - 1) { %>,<% } %>
+<% }); %>  ]
+}
